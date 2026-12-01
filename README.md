@@ -23,62 +23,62 @@ memory.
 
 ### While you build
 
-- **Plugins you can swap while it runs.** Replace a jar in `plugins/` and the new build takes over within a
+- Plugins you can swap while it runs. Replace a jar in `plugins/` and the new build takes over within a
   second, no restart and no command. Delete one and it is unloaded, add one and it is loaded. Player data is saved
   in between, and a build that fails to start leaves the previous version running.
-- **A plugin project in one line.** `java -jar kiln.jar new my-plugin` creates a Gradle project that builds
+- A plugin project in one line. `java -jar kiln.jar new my-plugin` creates a Gradle project that builds
   straight into the running server. Save, build, and the change is live.
-- **Which plugin is slow.** `/kiln performance` and the dashboard show the time each plugin spends per tick,
+- Which plugin is slow. `/kiln performance` and the dashboard show the time each plugin spends per tick,
   slowest first, next to tick time, memory, CPU and the world.
-- **A profiler built in.** `/kiln profile 30` watches the server threads for thirty seconds and names the
+- A profiler built in. `/kiln profile 30` watches the server threads for thirty seconds and names the
   methods that cost the most time, and the plugins they belong to.
-- **Player data in one line.** A value per player, loaded while they connect, saved when they leave and every
+- Player data in one line. A value per player, loaded while they connect, saved when they leave and every
   five minutes in between.
-- **Rounds, menus, sidebars and holograms built in.** `kiln.rounds()` waits for players, counts down, starts
+- Rounds, menus, sidebars and holograms built in. `kiln.rounds()` waits for players, counts down, starts
   and ends a round, `kiln.menus()` builds chest menus with buttons whose items cannot be taken out,
   `kiln.sidebars()` shows a scoreboard from a plain list of lines, and `kiln.holograms()` puts floating text
   into a world that each player reads in their own language or with their own numbers.
-- **Every player in their own language.** Put `lang/en.yml`, `lang/de.yml` and so on into a plugin and each
+- Every player in their own language. Put `lang/en.yml`, `lang/de.yml` and so on into a plugin and each
   player gets the file that matches their Minecraft language.
 
 ### While it runs
 
-- **A console worth looking at.** A pixel icon, every startup step with a spinner, plugins as a tree, and a
+- A readable console. A pixel icon, every startup step with a spinner, plugins as a tree, and a
   prompt with history and tab completion.
-- **One command for the server itself.** Everything lives under `/kiln`, so plugins keep the rest of the command
+- One command for the server itself. Everything lives under `/kiln`, so plugins keep the rest of the command
   space. Kick with a reason, announce, or stop after a countdown everyone can see.
-- **A live dashboard.** Turn on `web-port` and open it in a browser: ticks, memory, CPU, players and plugins,
+- A live dashboard. Turn on `web-port` and open it in a browser: ticks, memory, CPU, players and plugins,
   updated every two seconds.
-- **Permission groups.** Groups with inheritance and wildcards in `permissions.yml`. Every `/kiln` command has
+- Permission groups. Groups with inheritance and wildcards in `permissions.yml`. Every `/kiln` command has
   its own permission, so a moderator can run maintenance without becoming operator.
-- **Bans and mutes with a reason and an end.** `/kiln ban griefer 7d broke the spawn` keeps someone out with a
+- Bans and mutes with a reason and an end. `/kiln ban griefer 7d broke the spawn` keeps someone out with a
   clean screen that says why and until when; `/kiln mute` takes someone out of chat the same way. With Redis, both
   count on every server.
-- **Maintenance and whitelist.** `/kiln maintenance on` (or `/kiln whitelist on`) lets in only operators and the
+- Maintenance and whitelist. `/kiln maintenance on` (or `/kiln whitelist on`) lets in only operators and the
   players you allow. The server list says so, and the setting survives a restart.
-- **Your name on it.** Server name and two colors in `kiln.yml` are used by every chat message, every disconnect
+- Your name on it. Server name and two colors in `kiln.yml` are used by every chat message, every disconnect
   screen, and the tab list. Chat lines, join and leave messages show group prefixes from `permissions.yml` and can
   each be restyled or switched off. Kiln's own screens speak English or German, following `language` in
   `kiln.yml`.
-- **Honest while starting.** The port opens first. Whoever joins too early gets a clean "still starting" screen
+- Starting up. The port opens first. Whoever joins too early gets a clean "still starting" screen
   instead of a timeout.
-- **A face in the server list.** The kiln pixel icon by default, or your own `server-icon.png`.
-- **A resource pack without a web host.** Drop `pack.zip` next to the server and it is sent to everyone who
+- A face in the server list. The kiln pixel icon by default, or your own `server-icon.png`.
+- A resource pack without a web host. Drop `pack.zip` next to the server and it is sent to everyone who
   joins.
 
 ### When there are many
 
-- **Worlds from files.** Drop a world saved in singleplayer or on a Paper server into `worlds/`. Every `open`
+- Worlds from files. Drop a world saved in singleplayer or on a Paper server into `worlds/`. Every `open`
   hands out a fresh copy that is never written back, so each round starts on the same map.
-- **Storage you can switch.** JSON files by default, Redis, Valkey, Dragonfly or MongoDB with one line in
+- Storage you can switch. JSON files by default, Redis, Valkey, Dragonfly or MongoDB with one line in
   `kiln.yml`. No plugin has to change for it.
-- **Servers that know each other.** With Redis as storage, Kiln servers find each other: `/kiln servers` lists
+- Servers that know each other. With Redis as storage, Kiln servers find each other: `/kiln servers` lists
   all of them with their players, `/kiln find <player>` says where someone is, and plugins send messages to
   themselves on every other server.
-- **A network without a proxy.** Give each server a `public-address` and `/kiln send <player> <server>` moves
+- A network without a proxy. Give each server a `public-address` and `/kiln send <player> <server>` moves
   players between them with Minecraft's own transfer. Plugins do the same with `kiln.network().send`.
-- **Behind a proxy.** Put your Velocity forwarding secret into `kiln.yml`.
-- **Made for containers.** Every setting can come from an environment variable, there is a health check, a
+- Behind a proxy. Put your Velocity forwarding secret into `kiln.yml`.
+- Made for containers. Every setting can come from an environment variable, there is a health check, a
   Dockerfile, and a server can shut itself down when the round is over.
 
 Kiln sits on top of Minestom and does not fork it. Events, commands, instances and entities are plain
@@ -91,14 +91,14 @@ Minestom, so its documentation applies unchanged.
 ## When Kiln fits
 
 Kiln is for servers that are a game rather than a world: lobbies, minigames, event servers, parkour,
-training and learning maps. They do not need survival mechanics. They need to start fast, stay small and be
-put together from parts.
+training and learning maps. They do not need survival mechanics, but they do need to start fast, stay small
+and be put together from parts.
 
-- **A server per round.** Three seconds and 100 MB make it practical to start a fresh server for every match and
+- A server per round. Three seconds and 100 MB make it practical to start a fresh server for every match and
   throw it away afterwards, instead of resetting a long-running one.
-- **Parts instead of one binary.** With plain Minestom every game is its own program. With Kiln a lobby, a game
+- Parts. With plain Minestom every game is its own program. With Kiln a lobby, a game
   mode and a stats plugin are three jars you combine per server.
-- **Data that is just there.** Coins, stats and settings per player without writing load and save code.
+- Player data. Coins, stats and settings per player without writing load and save code.
 
 If you want survival with mobs, farms and redstone, use [Paper](https://papermc.io). Minestom has none of
 that built in, and neither has Kiln.
